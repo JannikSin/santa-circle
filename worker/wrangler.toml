@@ -1,0 +1,15 @@
+name = "santa-circle"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+account_id = "bd5fef067bffb5780b2fd25770606075"
+workers_dev = true
+preview_urls = false
+
+# One Durable Object per game (SQLite-backed, available on the free plan).
+[[durable_objects.bindings]]
+name = "GAMES"
+class_name = "Game"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Game"]
