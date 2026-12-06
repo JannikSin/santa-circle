@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Santa Circle</title>
-<meta name="description" content="Secret Santa in one unbroken circle. Share a link, everyone signs up, draw, then reveal around the circle.">
-<meta name="theme-color" content="#173d2f">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="app.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Circle (retired)</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1.25rem;color:#222}</style>
 </head>
 <body>
-<header class="top"><a href="#/" class="brand"><span class="ring" aria-hidden="true"></span>Santa Circle</a></header>
-<main id="app" aria-live="polite"><p class="muted center">Loading...</p></main>
-<script type="module" src="app.js"></script>
+<h1>Santa Circle is retired</h1>
+<p>This gift exchange app is no longer running. Thanks for trying it.</p>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => {
+    if (r.scope.includes("/santa-circle/")) r.unregister();
+  }));
+}
+</script>
 </body>
 </html>

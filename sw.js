@@ -1,27 +1,13 @@
-// Network-first for the app shell so a deploy shows up on the next load; the
-// cache is only a fallback for a flaky connection. API calls are never cached.
-const CACHE = "santa-circle-v1";
-const SHELL = ["./", "./index.html", "./app.js", "./app.css", "./manifest.webmanifest", "./icons/icon.svg"];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
-});
+// Santa Circle is retired (David, 12/5/2026). This kill switch replaces the old worker:
+// it deletes only Santa Circle's own caches (never a sibling app's on this shared origin),
+// unregisters itself, and reloads open pages so they fetch the plain retired notice.
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith("santa-circle-")).map((k) => caches.delete(k)));
+    await self.registration.unregister();
+    const clients = await self.clients.matchAll({ type: "window" });
+    clients.forEach((c) => c.navigate(c.url));
+  })());
 });

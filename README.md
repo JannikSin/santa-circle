@@ -1,3 +1,5 @@
+> **Retired 2026-12-05.** The group used another service; the site now serves a retired notice and a kill-switch service worker that removes only Santa Circle's own cache. The Worker code is kept below for reference. Repository archived (read-only), not deleted.
+
 # Santa Circle
 
 Secret Santa where the draw is always **one single circle** through everyone, so the
